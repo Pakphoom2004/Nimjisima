@@ -1,0 +1,11 @@
+{
+  "servers": {
+    "stock-data": {
+      "enabled": true,
+      "transport": "stdio",
+      "command": "node",
+      "args": ["--import", "tsx", "mcp-servers/stock-data/src/index.ts"],
+      "cwd": "."
+    }
+  }
+}
