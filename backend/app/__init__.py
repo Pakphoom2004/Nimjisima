@@ -1,0 +1,1 @@
+"""Nimjisima FastAPI application package."""
