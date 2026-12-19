@@ -35,7 +35,12 @@ const props = defineProps({
 
 const themeStore = useThemeStore()
 
-const chartOptions = computed(() => {
+  const nonNullPoints = computed(() => {
+    const firstSeries = props.series?.[0]?.data || []
+    return firstSeries.filter((v) => v !== null && v !== undefined).length
+  })
+
+  const chartOptions = computed(() => {
   const dark = themeStore.isDark
   const defaultPalette = props.sparkline
     ? ['#FFFFFF']
@@ -72,7 +77,8 @@ const chartOptions = computed(() => {
         x: { show: false },
         y: {
           title: { formatter: () => '' },
-          formatter: props.tooltipFormatter || ((val) => `฿${Math.round(val).toLocaleString('th-TH')}`),
+          formatter:
+            props.tooltipFormatter || ((val) => `฿${Math.round(val).toLocaleString('th-TH')}`),
         },
         marker: { show: false },
       },
@@ -95,8 +101,9 @@ const chartOptions = computed(() => {
       dashArray: [0, 0, 5],
     },
     markers: {
-      size: 0,
-      hover: { size: 5 },
+      size: nonNullPoints.value <= 1 ? 6 : 4,
+      strokeWidth: 2,
+      hover: { size: 7 },
     },
     grid: {
       borderColor: dark ? 'rgba(255,255,255,0.08)' : 'rgba(15,15,15,0.07)',
@@ -148,7 +155,10 @@ const chartOptions = computed(() => {
       y: {
         formatter:
           props.tooltipFormatter ||
-          ((val) => `฿${Math.round(val).toLocaleString('th-TH')}`),
+          ((val) => {
+            if (val === null || val === undefined) return 'ยังไม่มีข้อมูล'
+            return `฿${Math.round(val).toLocaleString('th-TH')}`
+          }),
       },
     },
   }

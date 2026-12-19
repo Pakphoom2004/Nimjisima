@@ -1,10 +1,10 @@
 import { computed } from 'vue'
 import { useFinanceStore } from '../stores/finance.store'
-import { formatCurrency, formatMonthLabel } from '@/shared/utils/formatters'
+import { formatCurrency } from '@/shared/utils/formatters'
 
 /**
- * Composable providing formatted KPI readouts and chart series derived
- * reactively from the finance store.
+ * Composable providing formatted KPI readouts and 12-month yearly chart series
+ * derived reactively from the finance store.
  */
 export function useFinanceSummary() {
   const store = useFinanceStore()
@@ -27,22 +27,26 @@ export function useFinanceSummary() {
     },
   ])
 
+  const hasYearlyChartData = computed(() =>
+    store.yearlyChartData.some((month) => month.hasData)
+  )
+
   const trendCategories = computed(() =>
-    store.liveHistory.map((item) => formatMonthLabel(item.month_year))
+    store.yearlyChartData.map((month) => month.label)
   )
 
   const trendSeries = computed(() => [
     {
       name: 'เงินคงเหลือสุทธิ',
-      data: store.liveHistory.map((item) => item.balance),
+      data: store.yearlyChartData.map((month) => month.balance),
     },
     {
-      name: 'เงินเก็บ',
-      data: store.liveHistory.map((item) => item.savings),
+      name: 'เงินเก็บสะสม',
+      data: store.yearlyChartData.map((month) => month.cumulativeSavings),
     },
     {
       name: 'รายจ่ายทั้งหมด',
-      data: store.liveHistory.map((item) => item.totalExpenses),
+      data: store.yearlyChartData.map((month) => month.totalExpenses),
     },
   ])
 
@@ -59,6 +63,7 @@ export function useFinanceSummary() {
     store,
     summaryHeadline,
     balanceSparklineSeries,
+    hasYearlyChartData,
     trendCategories,
     trendSeries,
     balanceDeltaPercent,

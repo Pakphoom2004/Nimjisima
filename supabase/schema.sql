@@ -32,6 +32,7 @@ CREATE TABLE IF NOT EXISTS public.finance_expenses (
     title TEXT NOT NULL CHECK (char_length(trim(title)) > 0),
     amount NUMERIC(12, 2) NOT NULL CHECK (amount >= 0),
     is_paid BOOLEAN NOT NULL DEFAULT FALSE,
+    is_recurring BOOLEAN NOT NULL DEFAULT FALSE,
     created_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc', now())
 );
 
@@ -40,6 +41,13 @@ CREATE INDEX IF NOT EXISTS idx_finance_expenses_monthly_id
 
 CREATE INDEX IF NOT EXISTS idx_finance_expenses_user_id
     ON public.finance_expenses (user_id);
+
+CREATE INDEX IF NOT EXISTS idx_finance_expenses_recurring
+    ON public.finance_expenses (user_id, is_recurring)
+    WHERE is_recurring = TRUE;
+
+-- If finance_expenses already exists in your Supabase project, run:
+-- ALTER TABLE public.finance_expenses ADD COLUMN IF NOT EXISTS is_recurring BOOLEAN NOT NULL DEFAULT FALSE;
 
 -- -----------------------------------------------------------------------------
 -- 3. Row-Level Security (RLS) Policies
