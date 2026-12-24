@@ -1,6 +1,6 @@
 <script setup>
 import { onMounted, ref } from 'vue'
-import { Check, Circle, Trash2, Calendar, Database, Star, Pencil, X } from 'lucide-vue-next'
+import { Check, Circle, Trash2, Calendar, Star, Pencil, X } from 'lucide-vue-next'
 import BaseCard from '@/shared/components/BaseCard.vue'
 import FinanceCalculatorCard from '../components/FinanceCalculatorCard.vue'
 import FinanceTrendChart from '../components/FinanceTrendChart.vue'
@@ -85,13 +85,6 @@ onMounted(() => {
             @change="handleMonthChange"
           />
         </label>
-
-        <span
-          class="inline-flex items-center gap-1.5 rounded-full border border-border-subtle bg-surface-muted px-3.5 py-2 text-xs font-medium text-ink-secondary"
-        >
-          <Database class="h-3.5 w-3.5" />
-          {{ store.dataSourceLabel }}
-        </span>
       </div>
     </div>
 

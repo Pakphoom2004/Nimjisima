@@ -16,11 +16,13 @@ import {
 } from 'lucide-vue-next'
 import { getEnabledModules } from '@/core/config/modules.config'
 import { useThemeStore } from '@/core/stores/theme.store'
+import { useAuthStore } from '@/core/stores/auth.store'
 import { useFinanceStore } from '@/modules/finance/stores/finance.store'
 
 const route = useRoute()
 const router = useRouter()
 const themeStore = useThemeStore()
+const authStore = useAuthStore()
 const financeStore = useFinanceStore()
 
 const showNotifications = ref(false)
@@ -185,13 +187,25 @@ function navigateTo(tabRoute) {
           </div>
         </div>
 
-        <!-- User Avatar Circle -->
-        <div
-          class="flex h-9 w-9 select-none items-center justify-center rounded-full bg-[#0F0F0F] text-xs font-semibold text-white shadow-soft ring-2 ring-surface dark:bg-white dark:text-[#0F0F0F]"
-          title="Personal Account"
+        <!-- User Avatar / Supabase Auth Trigger -->
+        <button
+          type="button"
+          class="relative flex h-9 w-9 select-none items-center justify-center rounded-full bg-[#0F0F0F] text-xs font-semibold text-white shadow-soft ring-2 ring-surface transition-transform hover:scale-105 dark:bg-white dark:text-[#0F0F0F]"
+          :title="authStore.isAuthenticated ? `${authStore.userDisplayName} (Connected)` : 'Sign In / Sign Up'"
+          @click="authStore.openAuthModal"
         >
-          PK
-        </div>
+          <img
+            v-if="authStore.userAvatarUrl"
+            :src="authStore.userAvatarUrl"
+            alt="User avatar"
+            class="h-full w-full rounded-full object-cover"
+          />
+          <span v-else>{{ authStore.userInitials }}</span>
+          <span
+            class="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full ring-2 ring-surface"
+            :class="authStore.isAuthenticated ? 'bg-emerald-500' : 'bg-amber-400'"
+          />
+        </button>
       </div>
     </div>
   </header>

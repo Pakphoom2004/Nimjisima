@@ -25,8 +25,7 @@ A clean, modular personal web dashboard inspired by a minimalist monochrome aest
 │   │   │   └── ai/             # Phase 5 stub (personal AI assistant)
 │   │   ├── App.vue
 │   │   └── main.js
-│   ├── .env.example
-│   └── package.json
+│   ├── package.json
 ├── backend/                    # Python FastAPI (CORS enabled, ready for Stocks & AI services)
 │   ├── app/
 │   │   ├── api/v1/             # health.py, finance.py, stocks.py, ai.py, router.py
@@ -34,33 +33,35 @@ A clean, modular personal web dashboard inspired by a minimalist monochrome aest
 │   │   ├── schemas/            # Pydantic models
 │   │   └── services/           # Business logic layer
 │   ├── main.py
-│   ├── requirements.txt
-│   └── .env.example
+│   └── requirements.txt
 ├── supabase/
 │   └── schema.sql              # PostgreSQL tables & Row-Level Security (RLS) policies
+├── .env                        # Shared root environment file for frontend & backend (gitignored)
 └── README.md
 ```
 
 ## Quick Start
 
-### 1. Frontend (Vue 3 + Vite)
+### 1. Environment Setup (Shared Root `.env`)
+
+Both `frontend/` (via `envDir: '..'` in Vite) and `backend/` (via `python-dotenv`) read from a single `.env` at the repository root. Fill in `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` inside `.env`.
+
+### 2. Frontend (Vue 3 + Vite)
 
 Starts cleanly with empty state (`0` values, no pre-seeded mock data) and connects directly to Supabase once `.env` keys and user auth are configured.
 
 ```bash
 cd frontend
-cp .env.example .env
 npm install
 npm run dev
 ```
 
 Open `http://localhost:5173` in your browser.
 
-### 2. Backend (Python FastAPI)
+### 3. Backend (Python FastAPI)
 
 ```bash
 cd backend
-cp .env.example .env
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -71,11 +72,11 @@ Verify the health endpoint:
 - Health check: `GET http://localhost:8000/api/v1/health`
 - Interactive Swagger docs: `http://localhost:8000/docs`
 
-### 3. Database (Supabase)
+### 4. Database (Supabase)
 
 1. Open your Supabase project's **SQL Editor**.
 2. Paste and run the contents of `supabase/schema.sql`.
-3. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` to `frontend/.env`.
+3. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` to root `.env`.
 
 ## Architecture Notes
 
